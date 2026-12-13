@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4b1025">
+<title>Happy Birthday, Miss Roma ♡</title>
+
+<style>
+:root {
+  --wine:#4b1025;
+  --maroon:#701d38;
+  --rose:#a94d68;
+  --gold:#d7b56d;
+  --cream:#fffaf4;
+  --ink:#351521;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Georgia,serif;
+}
+
+.hidden {
+  display:none!important;
+}
+
+/* PIN LOCK */
+
+#lock {
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:24px;
+  background:linear-gradient(135deg,#280817,#64172f,#2b0b1b);
+}
+
+.lock-card {
+  width:min(100%,410px);
+  padding:36px 27px;
+  text-align:center;
+  background:#fffaf4;
+  border:1px solid var(--gold);
+  border-radius:25px;
+  box-shadow:0 25px 80px #17030d80;
+}
+
+.crown {
+  font-size:42px;
+  color:#b58b3d;
+}
+
+.eyebrow {
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:#9b7540;
+  font:11px Arial;
+}
+
+.lock-card h1 {
+  font-size:40px;
+  color:var(--wine);
+}
+
+.lock-card p {
+  color:#78636a;
+  line-height:1.7;
+}
+
+.pin-wrap input {
+  width:100%;
+  border:1px solid #d8c6c5;
+  border-radius:12px;
+  padding:14px;
+  text-align:center;
+  letter-spacing:5px;
+  font-size:18px;
+  margin:15px 0;
+}
+
+.gold-btn {
+  border:0;
+  border-radius:999px;
+  background:linear-gradient(135deg,#c29a50,#f0d99a,#b8893e);
+  color:#401124;
+  padding:14px 23px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.gold-btn:hover {
+  transform:translateY(-2px);
+}
+
+.lock-card .gold-btn {
+  width:100%;
+}
+
+#pin-error {
+  color:#a12d48;
+  min-height:20px;
+}
+
+/* WEBSITE */
+
+#site {
+  overflow:hidden;
+}
+
+.hero {
+  min-height:88vh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:85px 22px;
+  color:white;
+  background:radial-gradient(ellipse,#8a3550,#5b1730,#310b1d);
+  position:relative;
+}
+
+.hero:before {
+  content:"";
+  position:absolute;
+  inset:14px;
+  border:1px solid #d7b56d80;
+}
+
+.hero-content {
+  max-width:760px;
+  position:relative;
+}
+
+.hero .eyebrow {
+  color:#e8ce91;
+}
+
+.hero h1 {
+  font-size:clamp(45px,10vw,88px);
+  line-height:1.02;
+  font-weight:normal;
+}
+
+.hero h1 span {
+  display:block;
+  color:#e6c77e;
+  font-style:italic;
+}
+
+.hero p {
+  font-size:18px;
+  line-height:1.8;
+  max-width:580px;
+  margin:20px auto 30px;
+}
+
+/* NAVIGATION */
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:5;
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  padding:15px 12px;
+  background:#fffaf4ed;
+  border-bottom:1px solid #e9ddce;
+}
+
+nav a {
+  color:var(--wine);
+  text-decoration:none;
+  font:11px Arial;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+/* SECTIONS */
+
+section {
+  padding:75px 20px;
+}
+
+.section-inner {
+  max-width:1000px;
+  margin:auto;
+}
+
+.section-head {
+  text-align:center;
+  margin-bottom:34px;
+}
+
+.section-head h2 {
+  font-size:clamp(32px,6vw,48px);
+  font-weight:normal;
+  color:var(--wine);
+}
+
+.section-head p {
+  color:#806b70;
+  line-height:1.7;
+}
+
+.divider {
+  width:80px;
+  height:2px;
+  margin:17px auto;
+  background:var(--gold);
+}
+
+/* BIRTHDAY LETTER */
+
+.message {
+  background:white;
+  border:1px solid #eadfcf;
+  border-radius:22px;
+  padding:35px;
+  max-width:800px;
+  margin:auto;
+  text-align:center;
+  box-shadow:0 12px 35px #4b10250c;
+}
+
+.message p {
+  font-size:19px;
+  line-height:1.95;
+  color:#634b53;
+}
+
+.sign {
+  font-style:italic;
+  color:#9a6d32;
+  font-size:20px;
+  margin-top:22px;
+}
+
+/* PHOTO GALLERY */
+
+.gallery {
+  background:#f5eee8;
+}
+
+.photo-grid {
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:15px;
+}
+
+.photo-card {
+  grid-column:span 2;
+  padding:0;
+  border:1px solid #e2cfb1;
+  border-radius:16px;
+  overflow:hidden;
+  background:white;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.photo-card:nth-child(4) {
+  grid-column:2/span 2;
+}
+
+.photo-card:nth-child(5) {
+  grid-column:4/span 2;
+}
+
+.photo-card:hover {
+  transform:translateY(-5px);
+}
+
+.photo-card img {
+  display:block;
+  width:100%;
+  height:280px;
+  object-fit:cover;
+}
+
+.photo-caption {
+  display:block;
+  padding:13px;
+}
+
+.photo-caption b {
+  display:block;
+  color:var(--wine);
+  font-weight:normal;
+}
+
+.photo-caption small {
+  display:block;
+  color:#907d7e;
+  margin-top:5px;
+}
+
+/* WISHES */
+
+.wishes-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.wish {
+  padding:25px 20px;
+  border-radius:17px;
+  background:white;
+  border:1px solid #eadfcf;
+  text-align:center;
+}
+
+.wish .icon {
+  font-size:29px;
+}
+
+.wish h3 {
+  color:var(--wine);
+  font-weight:normal;
+  font-size:21px;
+}
+
+.wish p {
+  color:#806b70;
+  line-height:1.7;
+}
+
+/* CAKE SECTION */
+
+.cake-area {
+  text-align:center;
+  background:linear-gradient(140deg,#3a0c20,#681b36);
+  color:white;
+}
+
+.cake-area .section-head h2 {
+  color:#fff8ed;
+}
+
+.cake {
+  font-size:90px;
+  display:inline-block;
+  animation:bob 2.5s ease-in-out infinite;
+}
+
+.note {
+  color:#f0dba9;
+  margin:18px 0 25px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align:center;
+  padding:32px 18px;
+  background:#260716;
+  color:#e8d8dc;
+  line-height:1.8;
+}
+
+footer span {
+  color:#e0bd73;
+}
+
+/* PHOTO VIEWER */
+
+#lightbox {
+  position:fixed;
+  inset:0;
+  background:#17030def;
+  z-index:20;
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+
+#lightbox img {
+  max-width:92vw;
+  max-height:78vh;
+  object-fit:contain;
+  border:2px solid var(--gold);
+  border-radius:12px;
+}
+
+#lightbox button {
+  position:absolute;
+  top:18px;
+  right:20px;
+  width:42px;
+  height:42px;
+  border:0;
+  border-radius:50%;
+  font-size:23px;
+  cursor:pointer;
+}
+
+/* CONFETTI */
+
+#confetti {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:30;
+  overflow:hidden;
+}
+
+.confetti-piece {
+  position:absolute;
+  top:-15px;
+  width:8px;
+  height:13px;
+  animation:fall linear forwards;
+}
+
+/* ANIMATIONS */
+
+@keyframes bob {
+  50% {transform:translateY(-12px)}
+}
+
+@keyframes fall {
+  to {
+    transform:translateY(110vh) rotate(720deg);
+    opacity:.8;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:700px) {
+  section {
+    padding:58px 17px;
+  }
+
+  .photo-grid {
+    grid-template-columns:repeat(2,1fr);
+    gap:11px;
+  }
+
+  .photo-card,
+  .photo-card:nth-child(4),
+  .photo-card:nth-child(5) {
+    grid-column:auto;
+  }
+
+  .photo-card img {
+    height:220px;
+  }
+
+  .wishes-grid {
+    grid-template-columns:1fr;
+  }
+
+  nav {
+    gap:12px;
+  }
+
+  nav a {
+    font-size:9px;
+  }
+
+  .message {
+    padding:22px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    animation-duration:.01ms!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PIN LOCK SCREEN -->
+
+<div id="lock">
+  <div class="lock-card">
+
+    <div class="crown">♛</div>
+
+    <div class="eyebrow">
+      A little surprise awaits
+    </div>
+
+    <h1>H.B.D ROMA ♡</h1>
+
+    <p>
+      A special birthday page, made with love,
+      warm wishes and beautiful memories.
+      Enter the secret PIN to open it.
+    </p>
+
+    <form id="pin-form">
+      <div class="pin-wrap">
+        <input
+          id="pin"
+          type="password"
+          maxlength="20"
+          placeholder="ENTER PIN"
+          aria-label="Birthday page PIN"
+          autocomplete="off"
+          required
+        >
+      </div>
+
+      <button class="gold-btn" type="submit">
+        UNLOCK THE SURPRISE ✨
+      </button>
+    </form>
+
+    <div id="pin-error"></div>
+
+    <div class="eyebrow">
+      A day as lovely as you
+    </div>
+
+  </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<div id="site" class="hidden">
+
+  <header class="hero" id="home">
+
+    <div class="hero-content">
+
+      <div class="eyebrow">
+        A celebration of someone wonderful
+      </div>
+
+      <h1>
+        Happy Birthday
+        <span>H.B.D ROMA ♡</span>
+      </h1>
+
+      <p>
+        Today is all about celebrating you —
+        your kindness, your guidance, and the
+        lovely memories you create. May your
+        day be filled with happiness, peace
+        and countless reasons to smile.
+      </p>
+
+      <button class="gold-btn" id="open-wishes">
+        OPEN YOUR BIRTHDAY WISHES ♡
+      </button>
+
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#message">A letter</a>
+    <a href="#memories">Memories</a>
+    <a href="#wishes">Wishes</a>
+    <a href="#cake">Celebrate</a>
+  </nav>
+
+  <main>
+
+    <!-- LETTER SECTION -->
+
+    <section id="message">
+
+      <div class="section-inner">
+
+        <div class="section-head">
+          <div class="eyebrow">A heartfelt note</div>
+          <h2>A Little Letter for You</h2>
+          <div class="divider"></div>
+        </div>
+
+        <article class="message">
+
+          <p>Dear H.B.D ROMA,</p>
+
+          <p>
+            Some people make an ordinary day
+            feel special simply through their
+            presence. You are one of those people.
+            Thank you for your patience, your
+            encouragement, your guidance, and
+            for the memories that bring a smile
+            whenever we think of them.
+          </p>
+
+          <p>
+            On your birthday, I wish you a year
+            filled with good health, calm moments,
+            beautiful surprises and dreams coming
+            true. May every kindness you share
+            find its way back to you many times over.
+          </p>
+
+          <p>
+            Keep shining in your own beautiful way.
+            You deserve all the happiness this
+            world can offer.
+          </p>
+
+          <div class="sign">
+            With lots of respect, love & best wishes ♡
+          </div>
+
+        </article>
+      </div>
+    </section>
+
+    <!-- PHOTO GALLERY -->
+
+    <section class="gallery" id="memories">
+
+      <div class="section-inner">
+
+        <div class="section-head">
+
+          <div class="eyebrow">Captured moments</div>
+
+          <h2>Beautiful Memories</h2>
+
+          <div class="divider"></div>
+
+          <p>
+            A few photographs to make this
+            birthday page even more special.
+            Tap any picture to view it.
+          </p>
+
+        </div>
+
+        <div class="photo-grid">
+
+          <button class="photo-card" data-index="0">
+            <img src="images/photo1.webp" alt="A beautiful memory">
+            <span class="photo-caption">
+              <b>A beautiful memory</b>
+              <small>A lovely moment worth remembering.</small>
+            </span>
+          </button>
+
+          <button class="photo-card" data-index="1">
+            <img src="images/photo2.webp" alt="Grace and elegance">
+            <span class="photo-caption">
+              <b>Grace and elegance</b>
+              <small>A photograph filled with warmth.</small>
+            </span>
+          </button>
+
+          <button class="photo-card" data-index="2">
+            <img src="images/photo3.webp" alt="Together">
+            <span class="photo-caption">
+              <b>Together, in a special moment</b>
+              <small>The best memories are the ones we share.</small>
+            </span>
+          </button>
+
+          <button class="photo-card" data-index="3">
+            <img src="images/photo4.webp" alt="A day to remember">
+            <span class="photo-caption">
+              <b>A day to remember</b>
+              <small>A little collection of happy moments.</small>
+            </span>
+          </button>
+
+          <button class="photo-card" data-index="4">
+            <img src="images/photo5.webp" alt="A lovely portrait">
+            <span class="photo-caption">
+              <b>A lovely portrait</b>
+              <small>A special birthday memory.</small>
+            </span>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- WISHES SECTION -->
+
+    <section id="wishes">
+
+      <div class="section-inner">
+
+        <div class="section-head">
+          <div class="eyebrow">A little bundle of happiness</div>
+          <h2>Wishes for Your New Year</h2>
+          <div class="divider"></div>
+        </div>
+
+        <div class="wishes-grid">
+
+          <article class="wish">
+            <div class="icon">🌷</div>
+            <h3>Happiness</h3>
+            <p>
+              May your days be full of laughter,
+              lovely moments and the kind of
+              happiness that stays in your heart.
+            </p>
+          </article>
+
+          <article class="wish">
+            <div class="icon">✨</div>
+            <h3>Success</h3>
+            <p>
+              May every effort bring you closer
+              to your dreams, and may new
+              opportunities find their way to you.
+            </p>
+          </article>
+
+          <article class="wish">
+            <div class="icon">💛</div>
+            <h3>Peace & Love</h3>
+            <p>
+              May your home and heart always
+              be surrounded by peace, warmth,
+              good health and people who value you.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BIRTHDAY CAKE -->
+
+    <section class="cake-area" id="cake">
+
+      <div class="section-inner">
+
+        <div class="section-head">
+
+          <div class="eyebrow">Make a birthday wish</div>
+
+          <h2>A Little Birthday Celebration</h2>
+
+          <div class="divider"></div>
+
+          <p>
+            One more year of memories,
+            blessings and beautiful beginnings.
+          </p>
+
+        </div>
+
+        <div class="cake">🎂</div>
+
+        <div class="note" id="cake-note">
+          May all your beautiful wishes come true!
+        </div>
+
+        <button class="gold-btn" id="celebrate">
+          LET THE CELEBRATION BEGIN ✨
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    Made especially for
+    <span>H.B.D ROMA ♡</span>
+    · With heartfelt birthday wishes ♡
+    <br>
+    May your year be as wonderful as the
+    happiness you bring to others.
+  </footer>
+
+</div>
+
+<!-- PHOTO LIGHTBOX -->
+
+<div id="lightbox" class="hidden">
+
+  <button id="close-lightbox">×</button>
+
+  <img id="lightbox-img" alt="Selected memory">
+
+</div>
+
+<!-- CONFETTI -->
+
+<div id="confetti"></div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// SECRET PIN
+const SECRET_PIN = "MR";
+
+// PHOTO FILES
+const photos = [
+  "images/photo1.webp",
+  "images/photo2.webp",
+  "images/photo3.webp",
+  "images/photo4.webp",
+  "images/photo5.webp"
+];
+
+// WEBSITE ELEMENTS
+const lock = document.getElementById("lock");
+const site = document.getElementById("site");
+
+// PIN CHECK
+document.getElementById("pin-form")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const entered = document
+    .getElementById("pin")
+    .value
+    .trim()
+    .toUpperCase();
+
+  if (entered === SECRET_PIN) {
+
+    lock.classList.add("hidden");
+
+    site.classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+
+    burstConfetti(90);
+
+  } else {
+
+    document.getElementById("pin-error")
+    .textContent = "Wrong PIN! Please try again.";
+
+    document.getElementById("pin").value = "";
+
+  }
+
+});
+
+// OPEN BIRTHDAY WISHES
+document.getElementById("open-wishes")
+.addEventListener("click", function() {
+
+  document.getElementById("message")
+  .scrollIntoView({behavior:"smooth"});
+
+  burstConfetti(35);
+
+});
+
+// PHOTO GALLERY
+document.querySelectorAll(".photo-card")
+.forEach(function(card) {
+
+  card.addEventListener("click", function() {
+
+    const i = Number(card.dataset.index);
+
+    document.getElementById("lightbox-img").src =
+      photos[i];
+
+    document.getElementById("lightbox")
+    .classList.remove("hidden");
+
+  });
+
+});
+
+// CLOSE PHOTO
+function closePhoto() {
+
+  document.getElementById("lightbox")
+  .classList.add("hidden");
+
+}
+
+document.getElementById("close-lightbox")
+.addEventListener("click", closePhoto);
+
+document.getElementById("lightbox")
+.addEventListener("click", function(e) {
+
+  if (e.target.id === "lightbox") {
+    closePhoto();
+  }
+
+});
+
+// ESCAPE KEY
+document.addEventListener("keydown", function(e) {
+
+  if (e.key === "Escape") {
+    closePhoto();
+  }
+
+});
+
+// CELEBRATION BUTTON
+document.getElementById("celebrate")
+.addEventListener("click", function() {
+
+  document.getElementById("cake-note")
+  .textContent =
+  "🎉 Happy Birthday, H.B.D ROMA ♡! May this year bring you endless blessings! 🎉";
+
+  burstConfetti(180);
+
+});
+
+// CONFETTI ANIMATION
+function burstConfetti(count) {
+
+  const layer = document.getElementById("confetti");
+
+  const colors = [
+    "#d7b56d",
+    "#fff0c5",
+    "#9c3153",
+    "#ffffff",
+    "#e7a4b7"
+  ];
+
+  for (let i = 0; i < count; i++) {
+
+    const piece = document.createElement("i");
+
+    piece.className = "confetti-piece";
+
+    piece.style.left = Math.random() * 100 + "%";
+
+    piece.style.background =
+      colors[Math.floor(Math.random() * colors.length)];
+
+    piece.style.animationDuration =
+      (2.5 + Math.random() * 3) + "s";
+
+    piece.style.animationDelay =
+      (Math.random() * .7) + "s";
+
+    layer.appendChild(piece);
+
+    setTimeout(function() {
+      piece.remove();
+    }, 6500);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
